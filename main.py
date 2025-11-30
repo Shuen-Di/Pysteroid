@@ -1,25 +1,93 @@
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT
-from logger import log_state
+import sys
 import pygame
+from constants import SCREEN_WIDTH, SCREEN_HEIGHT 
+from logger import log_state, log_event
+from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
+from shot import Shot
 
-pygame.init()
-screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+# Main function
 
-running = True
-while running:
-    log_state()
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False # Exit the main loop
-    screen.fill("black")
-    pygame.display.flip()
+def main():    
+    pygame.init()
+    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    clock = pygame.time.Clock()
+    
+    # Create sprite groups
 
-def main():
-    print("Starting Asteroids with pygame version: 2.6.1")
-    print(f"""Screen width: {SCREEN_WIDTH}
-Screen height: {SCREEN_HEIGHT}""")
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()    
+    asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
+
+    # Assign sprite groups to classes
+
+    Player.containers = (updatable, drawable)
+    Asteroid.containers = (updatable, drawable, asteroids)
+    AsteroidField.containers = (updatable)
+    Shot.containers = (updatable, drawable, shots)
+    
+    # Create game objects
+
+    asteroid_field = AsteroidField()
+    player = Player((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2))
     
 
+    # Initialize delta time
+
+    dt = 0    
+
+    # Main game loop
+
+    while True:
+        # Log game state for debugging
+        
+        log_state()
+        
+        # Handle events
+        
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                return # Exit the main loop
+        
+        # Update game objects
+        
+        updatable.update(dt)
+        
+        # Check for collisions
+        
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
+                log_event("player_hit")
+                print("Game Over!")
+                sys.exit()
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    asteroid.kill()
+                    shot.kill()
+
+
+        
+        # Clear the screen
+        screen.fill("black")
+
+
+
+        # Draw game objects
+        
+        for item in drawable:
+            item.draw(screen)
+        
+        # Update the display and tick the clock
+
+        pygame.display.flip()        
+        dt = clock.tick(60) / 1000  # Delta time in seconds.
+        
+    
+    
+    
    
 
 if __name__ == "__main__":

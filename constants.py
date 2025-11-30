@@ -1,2 +1,13 @@
-SCREEN_WIDTH = 1280
+SCREEN_WIDTH = 1280 
 SCREEN_HEIGHT = 720
+PLAYER_RADIUS = 20 #Radius of the player ship
+LINE_WIDTH = 2 #Width of lines that draw the player ship
+PLAYER_TURN_SPEED = 300 #Degrees per second
+PLAYER_SPEED = 200 #Pixels per second
+ASTEROID_MIN_RADIUS = 20 #Minimum radius of an asteroid
+ASTEROID_KINDS = 3 #Number of different asteroid sizes
+ASTEROID_SPAWN_RATE_SECONDS = 0.8 #Seconds between asteroid spawns
+ASTEROID_MAX_RADIUS = ASTEROID_MIN_RADIUS * ASTEROID_KINDS #Maximum radius of an asteroid
+SHOT_RADIUS = 5
+PLAYER_SHOOT_SPEED = 500
+PLAYER_SHOOT_COOLDOWN_SECONDS = 0.3
